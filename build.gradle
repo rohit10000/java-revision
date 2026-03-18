@@ -1,5 +1,6 @@
 plugins {
     id 'java'
+    id 'application'
 }
 
 group = 'org.hertever'
@@ -18,4 +19,9 @@ dependencies {
 
 test {
     useJUnitPlatform()
+}
+
+// Configure application main class (can be overridden with -PmainClass)
+application {
+    mainClass = project.hasProperty('mainClass') ? project.getProperty('mainClass') : 'org.hertever.staticpolymorphism.Main'
 }
